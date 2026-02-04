@@ -5,3 +5,23 @@
 % If you want to split the blueprint content into several files then
 % the current file can be a simple sequence of \input. Otherwise It
 % can start with a \section or \chapter for instance.
+
+\begin{definition}[Sum until]
+  \label{def:sum_until}
+  \lean{sum_until}
+  For every natural number n in N, we define
+    sum_until(n) := sum from k = 0 to n of k.
+\end{definition}
+
+\begin{theorem}[Sum of the first n natural numbers]
+  \lean{sum_first_natural_numbers}
+  \leanok
+  \uses{def:sum_until}
+  For every n in N,
+    sum_until(n) = n(n+1)/2.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  This follows from a straightforward induction on n.
+\end{proof}
